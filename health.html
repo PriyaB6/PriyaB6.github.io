@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WellnessHer - Health & Wellness for Women</title>
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700|Bitter:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Bitter', serif;
+      background: #f9f6f2;
+      color: #3d2c1e;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #a3521e;
+      color: #fff;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ffe5d0;
+    }
+    main {
+      padding: 2rem;
+      min-height: 80vh;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff7f0;
+      border-radius: 24px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 24px rgba(163,82,30,0.08);
+    }
+    .hero-text {
+      flex: 1.2;
+      margin-right: 2rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #a3521e;
+      margin-bottom: 1rem;
+    }
+    .hero-desc {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-img {
+      flex: 1;
+      max-width: 350px;
+      border-radius: 50%;
+      box-shadow: 0 2px 16px rgba(163,82,30,0.12);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      color: #a3521e;
+      font-size: 2rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .cards {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(163,82,30,0.07);
+      padding: 1.5rem;
+      flex: 1 1 250px;
+      min-width: 220px;
+      max-width: 320px;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #a3521e;
+      color: #fff;
+      font-size: 1rem;
+    }
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+      }
+      .cards {
+        flex-direction: column;
+      }
+    }
+    /* 🌺 Button Styling */
+    button {
+      background-color: #a3521e;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(163, 82, 30, 0.3);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background-color: #c46a37;
+      box-shadow: 0 0 15px rgba(163, 82, 30, 0.5);
+      transform: translateY(-2px);
+    }
+    button:active {
+      background-color: #8d3e18;
+      transform: translateY(1px);
+    }
+    .hero button {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">WellnessHer</div>
+    <ul>
+      <li><a href="#" id="nav-home">Home</a></li>
+      <li><a href="#" id="nav-activities">Activities</a></li>
+      <li><a href="#" id="nav-articles">Articles</a></li>
+      <li><a href="#" id="nav-resources">Resources</a></li>
+      <li><a href="#" id="nav-community">Community</a></li>
+    </ul>
+  </nav>
+
+  <main id="content"></main>
+
+  <footer>
+    <p>&copy; 2025 WellnessHer. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showPage(page) {
+      const content = document.getElementById('content');
+      if (!content) return;
+
+      switch(page) {
+        case 'home':
+          content.innerHTML = `
+            <section class="hero">
+              <div class="hero-text">
+                <h1 class="hero-title">Empowering Women's Wellness</h1>
+                <p class="hero-desc">Nurture your physical, mental, and emotional well-being with expert guidance, interactive activities, and a supportive community.</p>
+                <button onclick="showPage('activities')">Try an Activity</button>
+              </div>
+              <img src="https://i0.wp.com/democraticnaari.com/wp-content/uploads/2021/04/Womens-Health-and-Wellness-democraticnaari-democratic-naari.png?resize=1020%2C591&ssl=1" 
+                   alt="Women's Wellness" class="hero-img"/>
+            </section>
+            <h2 class="section-title">Wellness Pillars</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Physical Vitality</h3>
+                <p>Explore fitness routines, nutrition tips, and body care for lasting energy.</p>
+              </div>
+              <div class="card">
+                <h3>Mental Clarity</h3>
+                <p>Discover mindfulness, stress relief, and cognitive wellness practices.</p>
+              </div>
+              <div class="card">
+                <h3>Emotional Balance</h3>
+                <p>Find support for emotional resilience, self-care, and positive relationships.</p>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'activities':
+          content.innerHTML = `
+            <h2 class="section-title">Interactive Activities</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>5-Minute Meditation</h3>
+                <button onclick="startTimer(300)">Start Timer</button>
+                <div id="timer"></div>
+              </div>
+              <div class="card">
+                <h3>Stretch Routine</h3>
+                <p>Follow a guided stretch for flexibility and relaxation.</p>
+              </div>
+              <div class="card">
+                <h3>Breathing Exercise</h3>
+                <p>Practice deep breathing to reduce stress and boost focus.</p>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'articles':
+          content.innerHTML = `
+            <h2 class="section-title">Featured Articles</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Building Healthy Habits</h3>
+                <p>Simple steps to create lasting wellness routines.</p>
+              </div>
+              <div class="card">
+                <h3>Mindfulness for Busy Women</h3>
+                <p>Quick mindfulness techniques for daily life.</p>
+              </div>
+              <div class="card">
+                <h3>Emotional Self-Care</h3>
+                <p>How to nurture your emotional well-being.</p>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'resources':
+          content.innerHTML = `
+            <h2 class="section-title">Curated Resources</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Wellness Apps</h3>
+                <p>Top apps for meditation, fitness, and nutrition.</p>
+              </div>
+              <div class="card">
+                <h3>Recommended Books</h3>
+                <p>Inspiring reads on health and self-care.</p>
+              </div>
+              <div class="card">
+                <h3>Support Websites</h3>
+                <p>Trusted online resources for women's wellness.</p>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'community':
+          content.innerHTML = `
+            <h2 class="section-title">Community</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Upcoming Events</h3>
+                <p>Join our next wellness workshop or group session.</p>
+              </div>
+              <div class="card">
+                <h3>Member Stories</h3>
+                <p>Read inspiring journeys from our community.</p>
+              </div>
+              <div class="card">
+                <h3>Guidelines</h3>
+                <p>Our commitment to a safe, supportive space for all.</p>
+              </div>
+            </div>
+          `;
+          break;
+
+        default:
+          showPage('home');
+      }
+    }
+
+    function startTimer(seconds) {
+      let timer = seconds;
+      const timerDiv = document.getElementById('timer');
+      clearInterval(window.timerInterval);
+      window.timerInterval = setInterval(() => {
+        const min = Math.floor(timer / 60);
+        const sec = timer % 60;
+        timerDiv.textContent = `Time left: ${min}:${sec < 10 ? '0' : ''}${sec}`;
+        if (--timer < 0) {
+          clearInterval(window.timerInterval);
+          timerDiv.textContent = "Well done! Activity complete.";
+        }
+      }, 1000);
+    }
+
+    document.getElementById('nav-home').onclick = (e) => { e.preventDefault(); showPage('home'); };
+    document.getElementById('nav-activities').onclick = (e) => { e.preventDefault(); showPage('activities'); };
+    document.getElementById('nav-articles').onclick = (e) => { e.preventDefault(); showPage('articles'); };
+    document.getElementById('nav-resources').onclick = (e) => { e.preventDefault(); showPage('resources'); };
+    document.getElementById('nav-community').onclick = (e) => { e.preventDefault(); showPage('community'); };
+
+    showPage('home');
+  </script>
+</body>
+</html>
